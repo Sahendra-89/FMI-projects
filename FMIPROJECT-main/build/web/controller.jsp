@@ -57,7 +57,10 @@
         DbManager dm=new DbManager();
         String query="select * from login where userid='"+userid+"' and password='"+password+"' ";
         ResultSet rs=dm.select(query);
-        if(rs.next()){
+        if(rs==null){
+            out.print("<script>alert('Database connection failed. Check DB_URL, DB_USER, DB_PASS in Render Environment.'); window.location.href='login.jsp';</script>");
+        }
+        else if(rs.next()){
             session.setAttribute("adminid", userid);
             response.sendRedirect("adminzone/adminhome.jsp");
         }
