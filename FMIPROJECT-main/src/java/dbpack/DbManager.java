@@ -35,7 +35,7 @@ public class DbManager {
             System.err.println("DbManager driver not found: " + lastError);
             e1.printStackTrace();
         } catch (SQLException e2) {
-            lastError = e2.getMessage();
+            lastError = e2.getMessage() + (e2.getCause() != null ? " | Cause: " + e2.getCause().toString() : "");
             System.err.println("DbManager SQL connection failed: " + lastError);
             e2.printStackTrace();
         }
