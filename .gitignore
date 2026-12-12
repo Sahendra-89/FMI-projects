@@ -1,0 +1,12 @@
+# NetBeans private files
+FMIPROJECT-main/nbproject/private/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Environment / local secret files
+.env
+.env.*

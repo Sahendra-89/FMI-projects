@@ -1,0 +1,275 @@
+/* Farmer Merchant Integration - Modern Admin Dashboard & Mobile-Friendly UI */
+:root {
+    --adm-bg: #f1f5f9;
+    --adm-surface: #ffffff;
+    --adm-dark: #0f172a;
+    --adm-indigo: #1e293b;
+    --adm-accent: #10b981;
+    --adm-primary: #2563eb;
+    --adm-border: #e2e8f0;
+    --adm-text: #1e293b;
+    --adm-muted: #64748b;
+    --adm-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --adm-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--adm-bg);
+    color: var(--adm-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a, button, .btn, .card, .nav-link, .adm-card, .adm-kpi-card {
+    transition: var(--adm-transition);
+}
+
+/* Admin Top Banner */
+.adm-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #065f46 100%);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adm-banner-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.adm-banner-title {
+    font-size: clamp(1.15rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.adm-banner-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* Admin Navbar */
+.adm-navbar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--adm-border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    padding: 0.5rem 1rem;
+    z-index: 1030;
+}
+
+.adm-navbar .nav-link {
+    color: var(--adm-text) !important;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.adm-navbar .nav-link:hover,
+.adm-navbar .nav-link.active {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #047857 !important;
+}
+
+.adm-navbar .dropdown-menu {
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    padding: 0.4rem;
+}
+
+.adm-navbar .dropdown-item {
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+}
+
+/* Dashboard Cards & KPI Cards */
+.adm-main {
+    min-height: calc(100vh - 220px);
+    padding: 1.5rem 1rem;
+}
+
+.adm-card {
+    background: var(--adm-surface);
+    border: 1px solid var(--adm-border);
+    border-radius: 16px;
+    box-shadow: var(--adm-shadow);
+    padding: 1.5rem;
+}
+
+.adm-kpi-card {
+    background: var(--adm-surface);
+    border: 1px solid var(--adm-border);
+    border-radius: 16px;
+    box-shadow: var(--adm-shadow);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+.adm-kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    border-color: #cbd5e1;
+    color: inherit;
+}
+
+.adm-kpi-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.adm-kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--adm-muted);
+    margin-bottom: 0.25rem;
+}
+
+.adm-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--adm-dark);
+    line-height: 1.1;
+}
+
+/* Quick Action Tiles */
+.adm-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--adm-border);
+    background: #f8fafc;
+    color: var(--adm-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.adm-action-btn:hover {
+    background: #ffffff;
+    border-color: var(--adm-accent);
+    color: #047857;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Responsive Tables & Legacy Admin Pages */
+.adm-main table.table,
+.table-responsive-wrap table {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--adm-shadow);
+}
+
+.adm-main .table thead th,
+.adm-main table tr:first-child th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: none;
+    padding: 0.85rem 0.75rem;
+    white-space: nowrap;
+}
+
+.adm-main .table td {
+    vertical-align: middle;
+    padding: 0.75rem;
+    border-color: var(--adm-border);
+}
+
+.adm-main .table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Forms & Buttons */
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: #cbd5e1;
+    padding: 0.55rem 0.85rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--adm-accent);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Admin Footer */
+.adm-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 1.5rem 1rem;
+    font-size: 0.88rem;
+    border-top: 3px solid var(--adm-accent);
+}
+
+.adm-footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.adm-footer a:hover {
+    color: #34d399;
+}
+
+/* Mobile Responsive Overrides */
+@media (max-width: 768px) {
+    .adm-main {
+        padding: 1rem 0.5rem;
+    }
+
+    .adm-card {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    .adm-main table,
+    .adm-main #news {
+        width: 100% !important;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .adm-main .col-sm-12 {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+    }
+}

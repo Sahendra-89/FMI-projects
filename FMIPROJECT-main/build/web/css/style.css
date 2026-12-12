@@ -1,0 +1,130 @@
+/* Farmer Merchant Integration - Modern Smooth & Mobile-Friendly Public UI */
+:root {
+    --fmi-navy: #1e293b;
+    --fmi-indigo: #2d3047;
+    --fmi-emerald: #15803d;
+    --fmi-emerald-light: #22c55e;
+    --fmi-surface: #f8fafc;
+    --fmi-card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --fmi-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--fmi-surface);
+    color: #1e293b;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth transitions for interactive elements */
+a, button, .btn, .card, .nav-link, .form-control, .form-select {
+    transition: var(--fmi-transition);
+}
+
+/* Top Utility Bar */
+#topnav {
+    background: linear-gradient(90deg, #1e293b 0%, #2d3047 100%) !important;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem !important;
+}
+
+#topnav a:hover {
+    color: #86efac !important;
+}
+
+/* Main Navbar */
+#navbar2 {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border-bottom: 3px solid var(--fmi-emerald) !important;
+}
+
+.navbar-nav .nav-link {
+    padding: 0.6rem 1rem !important;
+    border-radius: 8px;
+    color: #1e293b !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--fmi-emerald) !important;
+    background-color: rgba(21, 128, 61, 0.08);
+}
+
+/* Cards & Feature Sections */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: var(--fmi-card-shadow);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    border-color: #cbd5e1;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--fmi-emerald);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Carousel Smoothness */
+.carousel-item img {
+    max-height: 520px;
+    object-fit: cover;
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 768px) {
+    #topnav {
+        text-align: center;
+        font-size: 0.8rem;
+        gap: 0.25rem;
+    }
+
+    .carousel-item img {
+        max-height: 260px;
+    }
+
+    #loginform,
+    .card {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    table {
+        width: 100% !important;
+    }
+
+    .container-fluid {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
