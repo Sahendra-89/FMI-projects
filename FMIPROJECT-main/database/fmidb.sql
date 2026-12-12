@@ -83,7 +83,6 @@ UNLOCK TABLES;
 
 --
 -- Table structure for table `farmerinfo`
---
 
 DROP TABLE IF EXISTS `farmerinfo`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;

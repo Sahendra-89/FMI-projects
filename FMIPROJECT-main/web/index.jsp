@@ -109,7 +109,7 @@
         <%
             DbManager dm=new DbManager();
             ResultSet rs=dm.select("select * from news");
-            while(rs.next()){
+            while(rs!=null && rs.next()){
         %>
         <li style="display: inline;font-weight: bold;"><%=rs.getString("newstext")%></li>
         <% } %>
