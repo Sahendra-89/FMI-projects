@@ -58,7 +58,8 @@
         String query="select * from login where userid='"+userid+"' and password='"+password+"' ";
         ResultSet rs=dm.select(query);
         if(rs==null){
-            out.print("<script>alert('Database connection failed. Check DB_URL, DB_USER, DB_PASS in Render Environment.'); window.location.href='login.jsp';</script>");
+            String err = dm.lastError == null ? "Unknown DB error" : dm.lastError.replace("'", "\\'").replace("\n", " ");
+            out.print("<script>alert('Database error: " + err + "'); window.location.href='login.jsp';</script>");
         }
         else if(rs.next()){
             session.setAttribute("adminid", userid);
