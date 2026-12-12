@@ -28,14 +28,17 @@ public class DbManager {
         con=DriverManager.getConnection(dbUrl, dbUser, dbPass);
     }
     catch(ClassNotFoundException e1){
+        System.err.println("DbManager driver not found: " + e1.getMessage());
         e1.printStackTrace();
     }
     catch(SQLException e2){
+        System.err.println("DbManager SQL connection failed: " + e2.getMessage());
         e2.printStackTrace();
     }
 }
     
     public boolean insertUpdateDelete(String query1){
+        if (con == null) return false;
         try
         {
             ps=con.prepareStatement(query1);
@@ -55,6 +58,7 @@ public class DbManager {
     }
     
     public ResultSet select(String query){
+        if (con == null) return null;
         try{
             ps=con.prepareStatement(query);
             rs=ps.executeQuery();
